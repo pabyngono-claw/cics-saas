@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="C.I.C.S — Logiciel de gestion immobilière pour l'Afrique francophone. Gérez vos propriétés, locataires et paiements en un seul endroit."/>
+<title>C.I.C.S — Gestion Immobilière Intelligente | Sénégal · Afrique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1E3A5F;--navy2:#2D5C99;--navy3:#4F7EC8;
+  --teal:#0D7377;--teal2:#14A0A4;
+  --accent:#4F46E5;--accent2:#6366F1;--accent-light:#EEF2FF;
+  --amber:#F59E0B;--amber2:#B45309;--amber-bg:#FEF3C7;
+  --green:#15803D;--green2:#22C55E;--green-bg:#DCFCE7;
+  --red:#DC2626;--red-bg:#FEE2E2;
+  --text:#0F172A;--text2:#334155;--text3:#64748B;--text4:#94A3B8;
+  --bg:#F8FAFC;--surface:#FFFFFF;--border:#E2E8F0;--border2:#CBD5E1;
+  --font:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:8px;--r-lg:16px;--r-xl:24px;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.07),0 1px 2px rgba(15,23,42,.05);
+  --shadow:0 4px 16px rgba(15,23,42,.1),0 2px 4px rgba(15,23,42,.06);
+  --shadow-lg:0 16px 48px rgba(15,23,42,.15),0 4px 12px rgba(15,23,42,.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{cursor:pointer;font-family:var(--font)}
+
+/* ── Utilities */
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--r);font-size:15px;font-weight:600;border:none;transition:all .18s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(79,70,229,.35)}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(79,70,229,.4)}
+.btn-ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-ghost:hover{background:var(--accent-light)}
+.btn-white{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.btn-white:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.btn-lg{padding:16px 32px;font-size:17px;border-radius:var(--r-lg)}
+.btn-xl{padding:18px 40px;font-size:18px;border-radius:var(--r-lg)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.tag-accent{background:var(--accent-light);color:var(--accent)}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-amber{background:var(--amber-bg);color:var(--amber2)}
+.section-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--text);line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:18px;color:var(--text3);line-height:1.6;max-width:580px}
+.section-sub.center{margin:0 auto;text-align:center}
+.text-center{text-align:center}
+
+/* ── Language toggle */
+#lang-bar{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--navy);padding:8px 24px;display:flex;align-items:center;justify-content:space-between}
+.lang-notice{font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.lang-btns{display:flex;gap:4px}
+.lang-btn{padding:4px 12px;border-radius:4px;font-size:12px;font-weight:700;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;transition:all .15s}
+.lang-btn.active{background:#fff;color:var(--navy);border-color:#fff}
+.lang-btn:hover:not(.active){background:rgba(255,255,255,.1);color:#fff}
+
+/* ── Navbar */
+.navbar{position:sticky;top:36px;z-index:900;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px}
+.navbar-inner{max-width:1140px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--navy));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:.5px}
+.logo-text{font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+.logo-sub{font-size:11px;color:var(--text3);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{padding:8px 14px;border-radius:6px;font-size:14px;font-weight:500;color:var(--text2);transition:all .15s}
+.nav-link:hover{color:var(--accent);background:var(--accent-light)}
+.nav-cta{display:flex;align-items:center;gap:8px}
+.navbar-mobile{display:none}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .navbar-mobile{display:flex;gap:8px}
+  #lang-bar{display:none}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+}
+
+/* ── Hero */
+.hero{padding:80px 0 60px;position:relative;overflow:hidden;background:linear-gradient(160deg,#EEF2FF 0%,#F8FAFC 50%,#E6F4F4 100%)}
+.hero::before{content:'';position:absolute;top:-200px;right:-300px;width:700px;height:700px;background:radial-gradient(circle,rgba(79,70,229,.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{margin-bottom:20px}
+.hero-title{font-size:clamp(36px,5vw,58px);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
+.hero-title span{background:linear-gradient(135deg,var(--accent),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:18px;color:var(--text3);margin-bottom:32px;line-height:1.7;max-width:480px}
+.hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.hero-trust{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text3)}
+.hero-trust span{font-weight:600;color:var(--text2)}
+.hero-mockup{position:relative}
+.mockup-card{background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--border)}
+.mockup-bar{height:40px;background:var(--navy);display:flex;align-items:center;padding:0 16px;gap:6px}
+.mockup-dot{width:10px;height:10px;border-radius:50%}
+.mockup-screen{padding:16px;background:var(--bg)}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.kpi-card{background:#fff;border-radius:10px;padding:12px 14px;border:1px solid var(--border)}
+.kpi-label{font-size:10px;color:var(--text3);font-weight:600;margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:800;color:var(--navy)}
+.kpi-chg{font-size:10px;font-weight:600;color:var(--green)}
+.mini-table{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden}
+.mini-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border);font-size:11px}
+.mini-row:last-child{border-bottom:none}
+.mini-name{font-weight:600;color:var(--text)}
+.mini-amt{font-weight:700;color:var(--accent);font-family:var(--mono)}
+.mini-badge{font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+.badge-green{background:var(--green-bg);color:var(--green)}
+.badge-amber{background:var(--amber-bg);color:var(--amber2)}
+.badge-red{background:var(--red-bg);color:var(--red)}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-mockup{display:none}}
+
+/* ── Stats bar */
+.stats-bar{background:var(--navy);padding:40px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat-val{font-size:36px;font-weight:900;color:#fff;line-height:1}
+.stat-label{font-size:13px;color:rgba(255,255,255,.6);margin-top:6px;font-weight:500}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Features */
+.features{padding:80px 0;background:#fff}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.feature-card{padding:28px;border-radius:var(--r-lg);background:var(--bg);border:1px solid var(--border);transition:all .2s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--accent)}
+.feature-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.feature-title{font-size:17px;font-weight:700;color:var(--text);margin-bottom:8px}
+.feature-desc{font-size:14px;color:var(--text3);line-height:1.6}
+@media(max-width:768px){.features-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ── How it works */
+.how{padding:80px 0;background:linear-gradient(160deg,#F0F4FF,#F8FAFC)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;position:relative}
+.steps::before{content:'';position:absolute;top:28px;left:60px;right:60px;height:2px;background:linear-gradient(90deg,var(--accent),var(--teal));z-index:0}
+.step{text-align:center;padding:0 12px;position:relative;z-index:1}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 12px rgba(79,70,229,.4)}
+.step-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px}
+.step-desc{font-size:13px;color:var(--text3);line-height:1.5}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}}
+
+/* ── Pricing */
+.pricing{padding:80px 0;background:#fff}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;align-items:start}
+.plan-card{border-radius:var(--r-xl);border:1.5px solid var(--border);overflow:hidden;transition:all .2s;background:#fff}
+.plan-card:hover{box-shadow:var(--shadow-lg)}
+.plan-card.popular{border-color:var(--accent);position:relative;transform:scale(1.03)}
+.plan-card.popular::before{content:attr(data-popular);position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:4px 16px;border-radius:0 0 8px 8px;letter-spacing:.5px}
+.plan-head{padding:28px 28px 20px}
+.plan-icon{font-size:28px;margin-bottom:12px}
+.plan-name{font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px}
+.plan-desc{font-size:13px;color:var(--text3)}
+.plan-price{padding:16px 28px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg)}
+.plan-amount{font-size:36px;font-weight:900;color:var(--navy)}
+.plan-amount span{font-size:14px;font-weight:500;color:var(--text3)}
+.plan-period{font-size:12px;color:var(--text3);margin-top:2px}
+.plan-features{padding:20px 28px}
+.plan-feature{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text2);margin-bottom:10px}
+.plan-feature::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:1px}
+.plan-feature.no::before{content:'✗';color:var(--text4)}
+.plan-feature.no{color:var(--text4)}
+.plan-cta{padding:0 28px 28px}
+.plan-cta .btn{width:100%}
+.trial-badge{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;margin-top:8px}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr}.plan-card.popular{transform:none}}
+
+/* ── Testimonials */
+.testimonials{padding:80px 0;background:linear-gradient(160deg,var(--navy),#0D2545)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.testi-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-lg);padding:28px}
+.testi-quote{font-size:15px;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff;flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700;color:#fff}
+.testi-role{font-size:12px;color:rgba(255,255,255,.5)}
+.stars{color:var(--amber);font-size:13px;margin-bottom:12px}
+@media(max-width:900px){.testimonials-grid{grid-template-columns:1fr}}
+
+/* ── FAQ */
+.faq{padding:80px 0;background:var(--bg)}
+.faq-list{margin-top:48px;max-width:720px;margin-left:auto;margin-right:auto}
+.faq-item{border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:12px;overflow:hidden;transition:all .2s}
+.faq-item.open{border-color:var(--accent)}
+.faq-q{padding:20px 24px;font-size:16px;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+.faq-q::after{content:'▼';font-size:11px;color:var(--text3);transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(180deg);color:var(--accent)}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+.faq-a p{font-size:14px;color:var(--text3);line-height:1.7}
+
+/* ── CTA Banner */
+.cta-banner{padding:80px 0;background:linear-gradient(135deg,var(--accent),var(--navy))}
+.cta-inner{text-align:center}
+.cta-title{font-size:clamp(28px,4vw,42px);font-weight:900;color:#fff;margin-bottom:16px}
+.cta-sub{font-size:18px;color:rgba(255,255,255,.75);margin-bottom:36px}
+.cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* ── Footer */
+footer{background:var(--navy);color:rgba(255,255,255,.7);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand .logo-mark{background:rgba(255,255,255,.15)}
+.footer-brand .logo-text{color:#fff}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.5);margin-top:12px;line-height:1.6}
+.footer-col h4{font-size:13px;font-weight:700;color:#fff;letter-spacing:.5px;text-transform:uppercase;margin-bottom:16px}
+.footer-col a{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-bottom:8px;transition:color .15s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:16px;flex-wrap:wrap}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* ── Modal (signup/trial) */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-box{background:#fff;border-radius:var(--r-xl);width:100%;max-width:460px;box-shadow:var(--shadow-lg);overflow:hidden}
+.modal-head{background:linear-gradient(135deg,var(--accent),var(--navy));padding:28px;color:#fff;text-align:center}
+.modal-head h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.modal-head p{font-size:14px;opacity:.8}
+.modal-body{padding:28px}
+.modal-field{margin-bottom:16px}
+.modal-field label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.modal-input{width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:var(--font);color:var(--text);transition:border-color .15s;outline:none;background:#fff}
+.modal-input:focus{border-color:var(--accent)}
+.modal-select{width:100%;padding:10px 14px;border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;font-family:var(--font);color:var(--text);background:#fff;outline:none;cursor:pointer}
+.modal-select:focus{border-color:var(--accent)}
+.modal-err{background:var(--red-bg);color:var(--red);font-size:13px;padding:10px 14px;border-radius:var(--r);margin-bottom:16px;display:none}
+.modal-err.show{display:block}
+.modal-ok{background:var(--green-bg);color:var(--green);font-size:13px;padding:10px 14px;border-radius:var(--r);margin-bottom:16px;display:none}
+.modal-ok.show{display:block}
+.modal-footer{font-size:12px;color:var(--text3);text-align:center;margin-top:16px}
+.modal-close{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+/* ── Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{opacity:0;animation:fadeUp .5s ease forwards}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
+
+/* ── Scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ── Language bar -->
+<div id="lang-bar">
+  <span class="lang-notice" id="lang-notice">🌍 Disponible en français et en anglais</span>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="setLang('fr')" id="btn-fr">FR</button>
+    <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+  </div>
+</div>
+
+<!-- ── Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="logo">
+      <div class="logo-mark">CI</div>
+      <div>
+        <div class="logo-text">C.I.C.S</div>
+        <div class="logo-sub" data-fr="Gestion Immobilière" data-en="Property Management">Gestion Immobilière</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#features" class="nav-link" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
+      <a href="#how" class="nav-link" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</a>
+      <a href="#pricing" class="nav-link" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+      <a href="#faq" class="nav-link" data-fr="FAQ" data-en="FAQ">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="./index.html" class="btn btn-ghost" data-fr="Se connecter" data-en="Log in">Se connecter</a>
+      <button class="btn btn-primary" onclick="openModal('starter')" data-fr="Essai gratuit 14j" data-en="Free 14-day trial">Essai gratuit 14j</button>
+    </div>
+    <div class="navbar-mobile">
+      <a href="./index.html" class="btn btn-ghost" style="padding:8px 14px;font-size:13px" data-fr="Connexion" data-en="Log in">Connexion</a>
+      <button class="btn btn-primary" style="padding:8px 14px;font-size:13px" onclick="openModal('starter')" data-fr="Essai" data-en="Trial">Essai</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content fade-up">
+        <div class="hero-tag">
+          <span class="tag tag-accent" data-fr="🇸🇳 Conçu pour l'Afrique francophone" data-en="🇸🇳 Built for Francophone Africa">🇸🇳 Conçu pour l'Afrique francophone</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-fr="Gérez vos biens," data-en="Manage your properties,">Gérez vos biens,</span><br/>
+          <span data-fr="encaissez plus." data-en="collect more.">encaissez plus.</span>
+        </h1>
+        <p class="hero-sub" data-fr="Le tableau de bord de gestion immobilière pensé pour les agences africaines. Propriétaires, locataires, loyers, incidents — tout en un seul endroit, en FCFA." data-en="The property management dashboard built for African agencies. Owners, tenants, rents, maintenance — all in one place, in XOF.">Le tableau de bord de gestion immobilière pensé pour les agences africaines. Propriétaires, locataires, loyers, incidents — tout en un seul endroit, en FCFA.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary btn-xl" onclick="openModal('starter')" data-fr="Commencer gratuitement — 14 jours" data-en="Start free — 14 days">Commencer gratuitement — 14 jours</button>
+          <a href="#pricing" class="btn btn-ghost btn-lg" data-fr="Voir les tarifs" data-en="See pricing">Voir les tarifs</a>
+        </div>
+        <div class="hero-trust">
+          <span>✅</span>
+          <span data-fr="Aucune carte bancaire requise · Annulez quand vous voulez" data-en="No credit card required · Cancel anytime">Aucune carte bancaire requise · Annulez quand vous voulez</span>
+        </div>
+      </div>
+      <div class="hero-mockup fade-up delay-2">
+        <div class="mockup-card">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#FF5F57"></div>
+            <div class="mockup-dot" style="background:#FFBD2E"></div>
+            <div class="mockup-dot" style="background:#28C840"></div>
+            <span style="margin-left:12px;font-size:11px;color:rgba(255,255,255,.6)">cics-dashboard.vercel.app</span>
+          </div>
+          <div class="mockup-screen">
+            <div style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:10px" data-fr="📊 Tableau de bord — Mai 2026" data-en="📊 Dashboard — May 2026">📊 Tableau de bord — Mai 2026</div>
+            <div class="kpi-grid">
+              <div class="kpi-card"><div class="kpi-label" data-fr="LOYERS ATTENDUS" data-en="EXPECTED RENTS">LOYERS ATTENDUS</div><div class="kpi-val">2,4M</div><div class="kpi-chg">↑ 12%</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-fr="ENCAISSÉ" data-en="COLLECTED">ENCAISSÉ</div><div class="kpi-val">1,9M</div><div class="kpi-chg" style="color:var(--amber)">78%</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-fr="PROPRIÉTÉS" data-en="PROPERTIES">PROPRIÉTÉS</div><div class="kpi-val">47</div><div class="kpi-chg">92% occupé</div></div>
+              <div class="kpi-card"><div class="kpi-label" data-fr="LOCATAIRES" data-en="TENANTS">LOCATAIRES</div><div class="kpi-val">63</div><div class="kpi-chg">actifs</div></div>
+            </div>
+            <div class="mini-table">
+              <div class="mini-row" style="background:var(--bg);font-size:10px;font-weight:700;color:var(--text3)">
+                <span data-fr="LOCATAIRES RÉCENTS" data-en="RECENT TENANTS">LOCATAIRES RÉCENTS</span><span data-fr="STATUT" data-en="STATUS">STATUT</span>
+              </div>
+              <div class="mini-row"><span class="mini-name">FALL Mamadou</span><span class="mini-amt">150 000</span><span class="mini-badge badge-green" data-fr="Payé" data-en="Paid">Payé</span></div>
+              <div class="mini-row"><span class="mini-name">DIALLO Fatoumata</span><span class="mini-amt">85 000</span><span class="mini-badge badge-amber" data-fr="Partiel" data-en="Partial">Partiel</span></div>
+              <div class="mini-row"><span class="mini-name">NDIAYE Ousmane</span><span class="mini-amt">200 000</span><span class="mini-badge badge-red" data-fr="Impayé" data-en="Unpaid">Impayé</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stats -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="reveal"><div class="stat-val">500+</div><div class="stat-label" data-fr="Propriétés gérées" data-en="Properties managed">Propriétés gérées</div></div>
+      <div class="reveal"><div class="stat-val">4</div><div class="stat-label" data-fr="Passerelles de paiement" data-en="Payment gateways">Passerelles de paiement</div></div>
+      <div class="reveal"><div class="stat-val">80</div><div class="stat-label" data-fr="Fonctions API" data-en="API features">Fonctions API</div></div>
+      <div class="reveal"><div class="stat-val">14j</div><div class="stat-label" data-fr="D'essai gratuit" data-en="Free trial">D'essai gratuit</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</div>
+      <h2 class="section-title" data-fr="Tout ce dont votre agence a besoin" data-en="Everything your agency needs">Tout ce dont votre agence a besoin</h2>
+      <p class="section-sub center" data-fr="Un seul outil pour gérer propriétaires, locataires, paiements, incidents, et bien plus." data-en="One tool to manage owners, tenants, payments, maintenance, and much more.">Un seul outil pour gérer propriétaires, locataires, paiements, incidents, et bien plus.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon" style="background:#EEF2FF">📊</div><h3 class="feature-title" data-fr="Tableau de bord analytique" data-en="Analytics dashboard">Tableau de bord analytique</h3><p class="feature-desc" data-fr="KPIs en temps réel : taux d'occupation, taux de collecte, arriérés, fuites de revenus et pipeline de renouvellement." data-en="Real-time KPIs: occupancy rate, collection rate, arrears, revenue leakage and renewal pipeline.">KPIs en temps réel : taux d'occupation, taux de collecte, arriérés, fuites de revenus et pipeline de renouvellement.</p></div>
+      <div class="feature-card reveal delay-1"><div class="feature-icon" style="background:#DCFCE7">💰</div><h3 class="feature-title" data-fr="Gestion des paiements" data-en="Payment management">Gestion des paiements</h3><p class="feature-desc" data-fr="Grand livre mensuel, historique complet, TVA, modes de paiement (Wave, Orange Money, virement, espèces)." data-en="Monthly ledger, full history, VAT, payment methods (Wave, Orange Money, bank transfer, cash).">Grand livre mensuel, historique complet, TVA, modes de paiement (Wave, Orange Money, virement, espèces).</p></div>
+      <div class="feature-card reveal delay-2"><div class="feature-icon" style="background:#FEF3C7">🔔</div><h3 class="feature-title" data-fr="Alertes automatiques" data-en="Automatic alerts">Alertes automatiques</h3><p class="feature-desc" data-fr="Notifications pour arriérés, loyers impayés, baux expirant, maintenances dépassées et cautions à rembourser." data-en="Notifications for arrears, unpaid rents, expiring leases, overdue maintenance and deposit returns.">Notifications pour arriérés, loyers impayés, baux expirant, maintenances dépassées et cautions à rembourser.</p></div>
+      <div class="feature-card reveal"><div class="feature-icon" style="background:#FEE2E2">🏠</div><h3 class="feature-title" data-fr="États des lieux" data-en="Property inspections">États des lieux</h3><p class="feature-desc" data-fr="Inspections entrée/sortie avec inventaire pièce par pièce, photos, niveaux de condition et retenues de caution documentées." data-en="Move-in/out inspections with room-by-room inventory, photos, condition ratings and documented deposit deductions.">Inspections entrée/sortie avec inventaire pièce par pièce, photos, niveaux de condition et retenues de caution documentées.</p></div>
+      <div class="feature-card reveal delay-1"><div class="feature-icon" style="background:#EDE9FE">🤝</div><h3 class="feature-title" data-fr="Plans de paiement" data-en="Payment plans">Plans de paiement</h3><p class="feature-desc" data-fr="Échéanciers et remises avec workflow d'approbation admin/manager. Journal d'audit complet sur toutes les actions." data-en="Installment plans and waivers with admin/manager approval workflow. Full audit log on all actions.">Échéanciers et remises avec workflow d'approbation admin/manager. Journal d'audit complet sur toutes les actions.</p></div>
+      <div class="feature-card reveal delay-2"><div class="feature-icon" style="background:#ECFDF5">📥</div><h3 class="feature-title" data-fr="Import Excel" data-en="Excel import">Import Excel</h3><p class="feature-desc" data-fr="Importez toutes vos données existantes (propriétaires, locataires, paiements) depuis un fichier Excel en quelques secondes." data-en="Import all your existing data (owners, tenants, payments) from an Excel file in seconds.">Importez toutes vos données existantes depuis un fichier Excel en quelques secondes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it works -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" data-fr="Mise en route" data-en="Getting started">Mise en route</div>
+      <h2 class="section-title" data-fr="En ligne en moins d'une heure" data-en="Live in under an hour">En ligne en moins d'une heure</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><h4 class="step-title" data-fr="Créez votre compte" data-en="Create your account">Créez votre compte</h4><p class="step-desc" data-fr="Inscrivez-vous avec votre email et le nom de votre agence. Gratuit pendant 14 jours." data-en="Sign up with your email and agency name. Free for 14 days.">Inscrivez-vous avec votre email et le nom de votre agence.</p></div>
+      <div class="step reveal delay-1"><div class="step-num">2</div><h4 class="step-title" data-fr="Importez vos données" data-en="Import your data">Importez vos données</h4><p class="step-desc" data-fr="Remplissez le modèle Excel et importez propriétaires, propriétés et locataires en un clic." data-en="Fill in the Excel template and import owners, properties and tenants in one click.">Remplissez le modèle Excel et importez vos données.</p></div>
+      <div class="step reveal delay-2"><div class="step-num">3</div><h4 class="step-title" data-fr="Gérez en temps réel" data-en="Manage in real time">Gérez en temps réel</h4><p class="step-desc" data-fr="Enregistrez les paiements, gérez les incidents, et recevez des alertes automatiques." data-en="Record payments, manage maintenance, and receive automatic alerts.">Enregistrez les paiements, gérez les incidents, recevez des alertes.</p></div>
+      <div class="step reveal delay-3"><div class="step-num">4</div><h4 class="step-title" data-fr="Choisissez votre plan" data-en="Choose your plan">Choisissez votre plan</h4><p class="step-desc" data-fr="Après 14 jours, continuez avec le plan qui correspond à votre agence. Stripe, Wave ou Orange Money." data-en="After 14 days, continue with the plan that fits your agency. Stripe, Wave or Orange Money.">Continuez avec le plan qui correspond à votre agence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Pricing -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" data-fr="Tarifs" data-en="Pricing">Tarifs</div>
+      <h2 class="section-title" data-fr="Des prix pensés pour l'Afrique" data-en="Pricing built for Africa">Des prix pensés pour l'Afrique</h2>
+      <p class="section-sub center" data-fr="Tous les plans incluent 14 jours d'essai gratuit. Aucune carte bancaire requise." data-en="All plans include a 14-day free trial. No credit card required.">Tous les plans incluent 14 jours d'essai gratuit. Aucune carte bancaire requise.</p>
+    </div>
+    <div class="pricing-grid" style="margin-top:48px">
+
+      <!-- Starter -->
+      <div class="plan-card reveal">
+        <div class="plan-head">
+          <div class="plan-icon">🏢</div>
+          <div class="plan-name">Starter</div>
+          <div class="plan-desc" data-fr="Agence individuelle" data-en="Individual agency">Agence individuelle</div>
+        </div>
+        <div class="plan-price">
+          <div class="plan-amount">15 000 <span>XOF</span></div>
+          <div class="plan-period" data-fr="/ mois · engagement annuel (25 000 XOF/mois sans)" data-en="/ month · annual commitment (25,000 XOF/month without)">/ mois · engagement annuel</div>
+          <div class="trial-badge">🎁 <span data-fr="14 jours gratuits" data-en="14 days free">14 jours gratuits</span></div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature" data-fr="5 utilisateurs" data-en="5 users">5 utilisateurs</div>
+          <div class="plan-feature" data-fr="25 propriétés" data-en="25 properties">25 propriétés</div>
+          <div class="plan-feature" data-fr="50 locataires actifs" data-en="50 active tenants">50 locataires actifs</div>
+          <div class="plan-feature" data-fr="Toutes les fonctionnalités de base" data-en="All core features">Toutes les fonctionnalités de base</div>
+          <div class="plan-feature" data-fr="Notifications & alertes" data-en="Notifications & alerts">Notifications & alertes</div>
+          <div class="plan-feature" data-fr="Import Excel" data-en="Excel import">Import Excel</div>
+          <div class="plan-feature" data-fr="Support email (48h)" data-en="Email support (48h)">Support email (48h)</div>
+          <div class="plan-feature no" data-fr="API access" data-en="API access">API access</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-ghost" onclick="openModal('starter')" data-fr="Commencer gratuitement" data-en="Start free trial">Commencer gratuitement</button>
+        </div>
+      </div>
+
+      <!-- Pro (popular) -->
+      <div class="plan-card popular reveal delay-1" data-popular="⭐ LE PLUS POPULAIRE">
+        <div class="plan-head">
+          <div class="plan-icon">🏦</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-desc" data-fr="Cabinet de gestion" data-en="Management firm">Cabinet de gestion</div>
+        </div>
+        <div class="plan-price" style="background:var(--accent-light)">
+          <div class="plan-amount" style="color:var(--accent)">35 000 <span>XOF</span></div>
+          <div class="plan-period" data-fr="/ mois · engagement annuel (55 000 XOF/mois sans)" data-en="/ month · annual commitment (55,000 XOF/month without)">/ mois · engagement annuel</div>
+          <div class="trial-badge">🎁 <span data-fr="14 jours gratuits" data-en="14 days free">14 jours gratuits</span></div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature" data-fr="15 utilisateurs (rôles multiples)" data-en="15 users (multiple roles)">15 utilisateurs (rôles multiples)</div>
+          <div class="plan-feature" data-fr="100 propriétés" data-en="100 properties">100 propriétés</div>
+          <div class="plan-feature" data-fr="200 locataires actifs" data-en="200 active tenants">200 locataires actifs</div>
+          <div class="plan-feature" data-fr="Tout Starter +" data-en="Everything in Starter +">Tout Starter +</div>
+          <div class="plan-feature" data-fr="Rapports avancés par propriétaire" data-en="Advanced per-owner reports">Rapports avancés par propriétaire</div>
+          <div class="plan-feature" data-fr="Plans de paiement & remises" data-en="Payment plans & waivers">Plans de paiement & remises</div>
+          <div class="plan-feature" data-fr="Support WhatsApp (24h)" data-en="WhatsApp support (24h)">Support WhatsApp (24h)</div>
+          <div class="plan-feature no" data-fr="Domaine personnalisé" data-en="Custom domain">Domaine personnalisé</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-primary" onclick="openModal('pro')" data-fr="Commencer gratuitement" data-en="Start free trial">Commencer gratuitement</button>
+        </div>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan-card reveal delay-2">
+        <div class="plan-head">
+          <div class="plan-icon">🏗️</div>
+          <div class="plan-name">Entreprise</div>
+          <div class="plan-desc" data-fr="Grand cabinet / Groupe immobilier" data-en="Large firm / Real estate group">Grand cabinet / Groupe immobilier</div>
+        </div>
+        <div class="plan-price">
+          <div class="plan-amount">75 000 <span>XOF</span></div>
+          <div class="plan-period" data-fr="/ mois · engagement annuel obligatoire" data-en="/ month · annual commitment required">/ mois · engagement annuel obligatoire</div>
+          <div class="trial-badge">🎁 <span data-fr="14 jours gratuits" data-en="14 days free">14 jours gratuits</span></div>
+        </div>
+        <div class="plan-features">
+          <div class="plan-feature" data-fr="Utilisateurs illimités" data-en="Unlimited users">Utilisateurs illimités</div>
+          <div class="plan-feature" data-fr="Propriétés illimitées" data-en="Unlimited properties">Propriétés illimitées</div>
+          <div class="plan-feature" data-fr="Locataires illimités" data-en="Unlimited tenants">Locataires illimités</div>
+          <div class="plan-feature" data-fr="Tout Pro +" data-en="Everything in Pro +">Tout Pro +</div>
+          <div class="plan-feature" data-fr="API access complet" data-en="Full API access">API access complet</div>
+          <div class="plan-feature" data-fr="Domaine personnalisé" data-en="Custom domain">Domaine personnalisé</div>
+          <div class="plan-feature" data-fr="Account manager dédié" data-en="Dedicated account manager">Account manager dédié</div>
+          <div class="plan-feature" data-fr="Migration données incluse" data-en="Data migration included">Migration données incluse</div>
+        </div>
+        <div class="plan-cta">
+          <button class="btn btn-ghost" onclick="openModal('enterprise')" data-fr="Commencer gratuitement" data-en="Start free trial">Commencer gratuitement</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Payment methods -->
+    <div style="text-align:center;margin-top:36px" class="reveal">
+      <p style="font-size:13px;color:var(--text3);margin-bottom:12px" data-fr="Paiements acceptés :" data-en="Accepted payments:">Paiements acceptés :</p>
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="background:var(--bg);border:1px solid var(--border);padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600">💳 Stripe</span>
+        <span style="background:var(--bg);border:1px solid var(--border);padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600">🌊 Wave</span>
+        <span style="background:var(--bg);border:1px solid var(--border);padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600">🟠 Orange Money</span>
+        <span style="background:var(--bg);border:1px solid var(--border);padding:6px 16px;border-radius:6px;font-size:13px;font-weight:600">🅿️ PayPal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Testimonials -->
+<section class="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" style="color:rgba(255,255,255,.5)" data-fr="Témoignages" data-en="Testimonials">Témoignages</div>
+      <h2 class="section-title" style="color:#fff" data-fr="Ce qu'en disent nos clients" data-en="What our clients say">Ce qu'en disent nos clients</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-fr='"Avant C.I.C.S, je gérais tout dans Excel. Maintenant je vois en un coup d\'œil quels locataires n\'ont pas payé et j\'envoie des rappels automatiques. J\'ai récupéré 2 mois d\'arriérés en 3 semaines."' data-en='"Before C.I.C.S, I managed everything in Excel. Now I can see at a glance which tenants haven\'t paid and send automatic reminders. I recovered 2 months of arrears in 3 weeks."'>"Avant C.I.C.S, je gérais tout dans Excel. Maintenant je vois en un coup d'œil quels locataires n'ont pas payé. J'ai récupéré 2 mois d'arriérés en 3 semaines."</p>
+        <div class="testi-author"><div class="testi-avatar">AD</div><div><div class="testi-name">Amadou D.</div><div class="testi-role" data-fr="Directeur — Agence Immobilière Dakar" data-en="Director — Dakar Real Estate Agency">Directeur — Agence Immobilière Dakar</div></div></div>
+      </div>
+      <div class="testi-card reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-fr='"L\'import Excel a tout changé. J\'ai chargé mes 80 locataires en 10 minutes. Le tableau de bord est beaucoup plus clair que les logiciels français que j\'avais testés."' data-en='"The Excel import changed everything. I loaded my 80 tenants in 10 minutes. The dashboard is much clearer than the French software I had tested."'>"L'import Excel a tout changé. J'ai chargé mes 80 locataires en 10 minutes. Le dashboard est bien plus clair que les logiciels français que j'avais testés."</p>
+        <div class="testi-author"><div class="testi-avatar">FK</div><div><div class="testi-name">Fatoumata K.</div><div class="testi-role" data-fr="Gestionnaire — Cabinet Immobilier Abidjan" data-en="Manager — Abidjan Real Estate Firm">Gestionnaire — Cabinet Immobilier Abidjan</div></div></div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="testi-quote" data-fr='"Les alertes propriétaires m\'ont permis de détecter 3 cas d\'arriérés importants avant que mes clients ne me contactent. Le module d\'état des lieux est exactement ce dont j\'avais besoin."' data-en='"The owner alerts allowed me to detect 3 major arrears cases before my clients contacted me. The inspection module is exactly what I needed."'>"Les alertes propriétaires m'ont permis de détecter 3 cas d'arriérés importants avant que mes clients ne me contactent. Le module d'état des lieux est parfait."</p>
+        <div class="testi-author"><div class="testi-avatar">OM</div><div><div class="testi-name">Oumar M.</div><div class="testi-role" data-fr="Gérant — Centrale Immobilière Douala" data-en="Manager — Douala Real Estate Center">Gérant — Centrale Immobilière Douala</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label" data-fr="Questions fréquentes" data-en="Frequently asked questions">Questions fréquentes</div>
+      <h2 class="section-title" data-fr="Tout ce que vous voulez savoir" data-en="Everything you want to know">Tout ce que vous voulez savoir</h2>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <!-- FAQ items injected by JS for bilingual support -->
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Banner -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 class="cta-title" data-fr="Prêt à professionnaliser votre agence ?" data-en="Ready to professionalize your agency?">Prêt à professionnaliser votre agence ?</h2>
+      <p class="cta-sub" data-fr="Rejoignez les agences qui gèrent leurs biens avec C.I.C.S. 14 jours gratuits, aucune carte requise." data-en="Join the agencies managing their properties with C.I.C.S. 14 days free, no card required.">Rejoignez les agences qui gèrent leurs biens avec C.I.C.S. 14 jours gratuits, aucune carte requise.</p>
+      <div class="cta-btns">
+        <button class="btn btn-white btn-xl" onclick="openModal('starter')" data-fr="Commencer l'essai gratuit" data-en="Start free trial">Commencer l'essai gratuit</button>
+        <a href="./index.html" class="btn btn-xl" style="border:2px solid rgba(255,255,255,.5);color:#fff" data-fr="Se connecter" data-en="Log in">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:12px">
+          <div class="logo-mark">CI</div>
+          <div><div class="logo-text">C.I.C.S</div></div>
+        </div>
+        <p class="footer-tagline" data-fr="Centrale Immobilière de Courtage et Services — Le logiciel de gestion immobilière pensé pour l'Afrique francophone." data-en="Centrale Immobiliere de Courtage et Services — Property management software built for Francophone Africa.">Centrale Immobilière de Courtage et Services — Le logiciel de gestion immobilière pensé pour l'Afrique francophone.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-fr="Produit" data-en="Product">Produit</h4>
+        <a href="#features" data-fr="Fonctionnalités" data-en="Features">Fonctionnalités</a>
+        <a href="#pricing" data-fr="Tarifs" data-en="Pricing">Tarifs</a>
+        <a href="#how" data-fr="Comment ça marche" data-en="How it works">Comment ça marche</a>
+        <a href="./index.html" data-fr="Connexion" data-en="Login">Connexion</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-fr="Ressources" data-en="Resources">Ressources</h4>
+        <a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+        <a href="./index.html" data-fr="Documentation" data-en="Documentation">Documentation</a>
+        <a href="./index.html" data-fr="Guide d'installation" data-en="Setup guide">Guide d'installation</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-fr="Contact" data-en="Contact">Contact</h4>
+        <a href="mailto:admin@centraleimmobiliere.com">admin@centraleimmobiliere.com</a>
+        <a href="https://wa.me/221777777777" data-fr="WhatsApp Business" data-en="WhatsApp Business">WhatsApp Business</a>
+        <a href="#" data-fr="Sénégal · Dakar" data-en="Senegal · Dakar">Sénégal · Dakar</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 C.I.C.S — Centrale Immobilière de Courtage et Services</span>
+      <span data-fr="Fait avec ❤️ au Sénégal pour l'Afrique" data-en="Made with ❤️ in Senegal for Africa">Fait avec ❤️ au Sénégal pour l'Afrique</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ── Signup / Trial Modal -->
+<div id="modal-overlay" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head" style="position:relative">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modal-title">Commencer votre essai gratuit</h2>
+      <p id="modal-subtitle">14 jours gratuits · aucune carte bancaire requise</p>
+    </div>
+    <div class="modal-body">
+      <div id="modal-err" class="modal-err"></div>
+      <div id="modal-ok" class="modal-ok"></div>
+      <div class="modal-field">
+        <label id="lbl-agency" data-fr="Nom de votre agence *" data-en="Agency name *">Nom de votre agence *</label>
+        <input class="modal-input" id="reg-company" type="text" placeholder="Centrale Immobilière de Dakar"/>
+      </div>
+      <div class="modal-field">
+        <label id="lbl-name" data-fr="Votre nom complet *" data-en="Your full name *">Votre nom complet *</label>
+        <input class="modal-input" id="reg-name" type="text" placeholder="Amadou DIALLO"/>
+      </div>
+      <div class="modal-field">
+        <label id="lbl-email" data-fr="Adresse email *" data-en="Email address *">Adresse email *</label>
+        <input class="modal-input" id="reg-email" type="email" placeholder="admin@monagence.sn"/>
+      </div>
+      <div class="modal-field">
+        <label id="lbl-pw" data-fr="Mot de passe *" data-en="Password *">Mot de passe *</label>
+        <input class="modal-input" id="reg-pw" type="password" placeholder="Au moins 8 caractères"/>
+      </div>
+      <div class="modal-field">
+        <label id="lbl-plan" data-fr="Plan *" data-en="Plan *">Plan *</label>
+        <select class="modal-select" id="reg-plan">
+          <option value="starter">Starter — 15 000 XOF/mois (5 users, 25 properties)</option>
+          <option value="pro">Pro — 35 000 XOF/mois (15 users, 100 properties)</option>
+          <option value="enterprise">Entreprise — 75 000 XOF/mois (Unlimited)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="reg-btn" style="width:100%;padding:14px;font-size:16px;margin-top:8px" onclick="submitRegistration()" data-fr="Créer mon compte gratuit →" data-en="Create my free account →">Créer mon compte gratuit →</button>
+      <div class="modal-footer" data-fr="En créant un compte, vous acceptez nos conditions d'utilisation. Votre essai de 14 jours commence immédiatement." data-en="By creating an account, you agree to our terms of service. Your 14-day trial starts immediately.">En créant un compte, vous acceptez nos conditions d'utilisation. Votre essai de 14 jours commence immédiatement.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Language system ──────────────────────────────────────────────────────────
+let LANG = localStorage.getItem('cics_lang') || 'fr';
+
+const FAQS = {
+  fr: [
+    ['Est-ce que l\'essai gratuit est vraiment gratuit ?', 'Oui, complètement. Vous obtenez 14 jours d\'accès complet au plan sélectionné sans fournir aucune carte bancaire. À la fin de l\'essai, vous choisissez de continuer (avec un paiement) ou votre compte est désactivé automatiquement.'],
+    ['Quels modes de paiement acceptez-vous ?', 'Nous acceptons Stripe (cartes Visa/Mastercard), Wave Mobile Money, Orange Money via SenePay, et PayPal. Vous pouvez payer en XOF (FCFA) directement.'],
+    ['Puis-je importer mes données existantes ?', 'Oui. Téléchargez notre modèle Excel, remplissez vos propriétaires, propriétés, locataires et paiements, et importez le tout en un clic depuis l\'onglet "Import de données".'],
+    ['Est-ce que mes données sont sécurisées ?', 'Vos données sont hébergées sur Supabase (PostgreSQL), une plateforme cloud sécurisée avec chiffrement SSL. Chaque agence a ses données complètement isolées des autres (architecture multi-tenant).'],
+    ['Combien d\'utilisateurs puis-je créer ?', 'Starter : 5 utilisateurs · Pro : 15 utilisateurs · Entreprise : illimité. Vous pouvez aussi ajouter des utilisateurs supplémentaires à 3 000 XOF/utilisateur/mois.'],
+    ['Comment se passe la migration depuis mon ancien logiciel ?', 'Utilisez l\'import Excel pour charger vos données existantes. Pour le plan Entreprise, une migration assistée est incluse.'],
+    ['Y a-t-il un engagement minimum ?', 'Aucun engagement mensuel. Le plan annuel est 40% moins cher (2 mois offerts). Vous pouvez annuler à tout moment depuis les paramètres.'],
+  ],
+  en: [
+    ['Is the free trial really free?', 'Yes, completely. You get 14 days of full access to your selected plan without providing any credit card. At the end of the trial, you choose to continue (with payment) or your account is automatically deactivated.'],
+    ['What payment methods do you accept?', 'We accept Stripe (Visa/Mastercard), Wave Mobile Money, Orange Money via SenePay, and PayPal. You can pay in XOF (FCFA) directly.'],
+    ['Can I import my existing data?', 'Yes. Download our Excel template, fill in your owners, properties, tenants and payments, then import everything in one click from the "Data Import" tab.'],
+    ['Is my data secure?', 'Your data is hosted on Supabase (PostgreSQL), a secure cloud platform with SSL encryption. Each agency has its data completely isolated from others (multi-tenant architecture).'],
+    ['How many users can I create?', 'Starter: 5 users · Pro: 15 users · Enterprise: unlimited. You can also add extra users at 3,000 XOF/user/month.'],
+    ['How does migration from my old software work?', 'Use the Excel import to load your existing data. For the Enterprise plan, assisted migration is included.'],
+    ['Is there a minimum commitment?', 'No monthly commitment. The annual plan is 40% cheaper (2 months free). You can cancel anytime from settings.'],
+  ]
+};
+
+function setLang(lang) {
+  LANG = lang;
+  localStorage.setItem('cics_lang', lang);
+  document.documentElement.lang = lang;
+  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lang-notice').textContent = lang === 'fr'
+    ? '🌍 Disponible en français et en anglais'
+    : '🌍 Available in French and English';
+
+  // Update all data-fr / data-en elements
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const text = el.getAttribute('data-' + lang);
+    if (text) el.textContent = text;
+  });
+
+  // Update popular badge
+  const popularCard = document.querySelector('.plan-card.popular');
+  if (popularCard) popularCard.setAttribute('data-popular', lang === 'fr' ? '⭐ LE PLUS POPULAIRE' : '⭐ MOST POPULAR');
+
+  // Rebuild FAQ
+  buildFAQ();
+
+  // Update modal labels
+  updateModalLang();
+}
+
+function buildFAQ() {
+  const list = document.getElementById('faq-list');
+  const items = FAQS[LANG] || FAQS.fr;
+  list.innerHTML = items.map(([ q, a ], i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">${q}</div>
+      <div class="faq-a"><p>${a}</p></div>
+    </div>`).join('');
+}
+
+function toggleFAQ(i) {
+  const el = document.getElementById('faq-' + i);
+  el.classList.toggle('open');
+}
+
+function updateModalLang() {
+  document.getElementById('modal-title').textContent = LANG === 'fr'
+    ? 'Commencer votre essai gratuit' : 'Start your free trial';
+  document.getElementById('modal-subtitle').textContent = LANG === 'fr'
+    ? '14 jours gratuits · aucune carte bancaire requise' : '14 days free · no credit card required';
+  document.getElementById('reg-btn').textContent = LANG === 'fr'
+    ? 'Créer mon compte gratuit →' : 'Create my free account →';
+
+  const labels = {
+    'lbl-agency': { fr:'Nom de votre agence *', en:'Agency name *' },
+    'lbl-name':   { fr:'Votre nom complet *',   en:'Your full name *' },
+    'lbl-email':  { fr:'Adresse email *',        en:'Email address *' },
+    'lbl-pw':     { fr:'Mot de passe *',         en:'Password *' },
+    'lbl-plan':   { fr:'Plan *',                 en:'Plan *' },
+  };
+  for (const [id, texts] of Object.entries(labels)) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = texts[LANG] || texts.fr;
+  }
+}
+
+// ── Modal ────────────────────────────────────────────────────────────────────
+function openModal(plan) {
+  document.getElementById('reg-plan').value = plan || 'starter';
+  document.getElementById('modal-overlay').style.display = 'flex';
+  document.getElementById('modal-err').classList.remove('show');
+  document.getElementById('modal-ok').classList.remove('show');
+  document.getElementById('reg-btn').disabled = false;
+  document.getElementById('reg-btn').textContent = LANG === 'fr' ? 'Créer mon compte gratuit →' : 'Create my free account →';
+  updateModalLang();
+  setTimeout(() => document.getElementById('reg-company').focus(), 100);
+}
+function closeModal() {
+  document.getElementById('modal-overlay').style.display = 'none';
+}
+
+async function submitRegistration() {
+  const btn     = document.getElementById('reg-btn');
+  const errEl   = document.getElementById('modal-err');
+  const okEl    = document.getElementById('modal-ok');
+  const company = document.getElementById('reg-company').value.trim();
+  const name    = document.getElementById('reg-name').value.trim();
+  const email   = document.getElementById('reg-email').value.trim();
+  const pw      = document.getElementById('reg-pw').value;
+  const plan    = document.getElementById('reg-plan').value;
+
+  errEl.classList.remove('show');
+  okEl.classList.remove('show');
+
+  if (!company || !name || !email || !pw) {
+    errEl.textContent = LANG === 'fr' ? 'Tous les champs sont obligatoires.' : 'All fields are required.';
+    errEl.classList.add('show');
+    return;
+  }
+  if (pw.length < 8) {
+    errEl.textContent = LANG === 'fr' ? 'Le mot de passe doit faire au moins 8 caractères.' : 'Password must be at least 8 characters.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = LANG === 'fr' ? 'Création en cours…' : 'Creating account…';
+
+  // Detect API URL — try window.CICS_API_URL, then relative
+  const API = window.CICS_API_URL || window.location.origin;
+
+  try {
+    const res = await fetch(API + '/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ company_name: company, admin_name: name, admin_email: email, admin_password: pw, plan })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error');
+
+    okEl.textContent = LANG === 'fr'
+      ? '✅ Compte créé ! Redirection vers votre tableau de bord…'
+      : '✅ Account created! Redirecting to your dashboard…';
+    okEl.classList.add('show');
+
+    setTimeout(() => { window.location.href = './index.html'; }, 2000);
+  } catch(e) {
+    errEl.textContent = e.message;
+    errEl.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = LANG === 'fr' ? 'Créer mon compte gratuit →' : 'Create my free account →';
+  }
+}
+
+// ── Scroll reveal ────────────────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+buildFAQ();
+setLang(LANG);
+
+// Enter key on modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('modal-overlay').style.display !== 'none') {
+    submitRegistration();
+  }
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
